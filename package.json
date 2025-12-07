@@ -1,0 +1,17 @@
+{
+  "name": "fast-paste-protected",
+  "version": "1.1.0",
+  "description": "Fast Paste - Protected Distribution (Strict Activation + Code Obfuscation)",
+  "scripts": {
+    "build-store": "node build.js store",
+    "build-protected": "node build.js protected",
+    "test": "echo 'No tests configured yet'",
+    "watch-store": "chokidar \"**/*.js\" -i \"dist|archive|node_modules\" -c \"npm run build-store\"",
+    "watch-protected": "chokidar \"**/*.js\" -i \"dist|archive|node_modules\" -c \"npm run build-protected\""
+  },
+  "devDependencies": {
+    "terser": "^5.44.1"
+  ,
+  "chokidar-cli": "^3.0.0"
+  }
+}

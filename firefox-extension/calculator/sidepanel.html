@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>জমি ক্যালকুলেটর</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Purbachal Regular', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #EFF9F2;
+            padding: 8px;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            /* Responsive width: can be resized by user from 280px to 600px */
+            min-width: 280px;
+            max-width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            border-radius: 0;
+            padding: 0;
+            box-shadow: none;
+            position: relative;
+            z-index: 999999;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tabs-header {
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid #ddd;
+            background: #f5f5f5;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            color: #333;
+            border-bottom-color: #2196f3;
+            background: white;
+        }
+
+        .tab-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .tab-pane {
+            display: none;
+            height: 100%;
+        }
+
+        .tab-pane.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .header-top {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        #languageSelect {
+            position: absolute;
+            right: 0;
+            top: 0;
+            padding: 6px 8px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 12px;
+            background-color: white;
+        }
+
+        #closeBtn {
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            z-index: 50;
+            background: transparent;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #666;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+        }
+
+        #closeBtn:hover {
+            color: #333;
+        }
+
+        #activationOverlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: none;
+            z-index: 40;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        #activationOverlay.show {
+            display: flex;
+        }
+
+        .overlay-content {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            max-width: 320px;
+            text-align: center;
+        }
+
+        .overlay-content h3 {
+            margin-bottom: 8px;
+            color: #198754;
+            font-size: 14px;
+        }
+
+        .overlay-content p {
+            font-size: 13px;
+            color: #444;
+            margin-bottom: 12px;
+        }
+
+        .overlay-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .overlay-buttons button {
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        #openActivationBtn {
+            background: #667eea;
+            color: white;
+        }
+
+        #openActivationBtn:hover {
+            background: #5568d3;
+        }
+
+        #closeOverlayBtn {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        #closeOverlayBtn:hover {
+            background: #e0e0e0;
+        }
+
+        .input-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: 'Arial', monospace;
+            transition: all 0.2s;
+        }
+
+        /* Hide number input spinners for cleaner UI */
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #198754;
+            box-shadow: 0 0 4px rgba(25, 135, 84, 0.2);
+        }
+
+        #khatian {
+            background-color: #fff7e6;
+        }
+
+        #part,
+        #total {
+            background-color: #e8f4ff;
+        }
+
+        /* Fast Paste Subtabs */
+        .fp-subtab {
+            transition: all 0.2s ease;
+        }
+
+        .fp-subtab:hover {
+            background: #f0f0f0;
+        }
+
+        .fp-subtab-content {
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .snippet-item {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            border-left: 3px solid #667eea;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .snippet-item:hover {
+            background: #f0f0f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .snippet-name {
+            font-weight: bold;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .snippet-text {
+            font-size: 11px;
+            color: #666;
+            margin-top: 4px;
+            word-break: break-word;
+        }
+
+        .snippet-action {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 2px 4px;
+            transition: transform 0.2s;
+        }
+
+        .snippet-action:hover {
+            transform: scale(1.2);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Calculator main wrapper so footer remains visible */
+        .calc-main {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
+            overflow: visible;
+            padding-right: 6px;
+        }
+
+        .footer-icon {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Compact calculator adjustments so everything fits without scrolling */
+        .header-title h2 {
+            font-size: 16px;
+            margin-bottom: 2px;
+        }
+
+        .header-title p {
+            font-size: 11px;
+            margin: 0;
+            color: #666;
+        }
+
+        input[type="number"], input[type="text"], textarea {
+            padding: 6px;
+            font-size: 12px;
+        }
+
+        .result-box {
+            padding: 10px;
+            background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            margin: 15px 0;
+            border: 2px solid #81d4fa;
+        }
+
+        .result-label {
+            font-size: 12px;
+            color: #0277bd;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .result-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2e7d32;
+            font-family: 'Courier New', monospace;
+        }
+
+        .result-value.error {
+            color: #d32f2f;
+        }
+
+        .result-value.warning {
+            color: #ff9800;
+        }
+
+        .snippets-section {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        #snippetsLabel {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        #snippetsArea {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .snippet-badge {
+            background: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .snippet-badge:hover {
+            background: #eeeeee;
+            border-color: #bbb;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 280px) {
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Responsive design for different panel widths */
+        @media (max-width: 360px) {
+            .tabs-header {
+                gap: 2px;
+            }
+
+            .tab-btn {
+                padding: 8px;
+                font-size: 11px;
+            }
+
+            .input-group {
+                margin-bottom: 8px;
+            }
+
+            label {
+                font-size: 11px;
+                margin-bottom: 2px;
+            }
+
+            input[type="number"], input[type="text"] {
+                padding: 5px;
+                font-size: 11px;
+            }
+
+            .button-group {
+                grid-template-columns: 1fr;
+                gap: 6px;
+                margin: 8px 0;
+            }
+
+            .status {
+                font-size: 11px;
+                padding: 4px 0;
+            }
+
+            .result-label {
+                font-size: 11px;
+            }
+
+            .result-value {
+                font-size: 18px;
+            }
+
+            .header-title h2 {
+                font-size: 14px;
+                margin-bottom: 1px;
+            }
+
+            .header-title p {
+                font-size: 10px;
+            }
+        }
+
+        @media (min-width: 361px) and (max-width: 500px) {
+            .tabs-header {
+                gap: 1px;
+            }
+
+            .tab-btn {
+                padding: 9px;
+                font-size: 12px;
+            }
+
+            .button-group {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+        }
+
+        @media (min-width: 501px) {
+            .tabs-header {
+                gap: 0;
+            }
+
+            .tab-btn {
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .button-group {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            label {
+                font-size: 12px;
+            }
+
+            input[type="number"], input[type="text"] {
+                padding: 8px;
+                font-size: 13px;
+            }
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+            font-family: 'Purbachal Regular', Arial;
+        }
+
+        /* Custom Copy Button Style (Green Glow + Slide on Click) */
+        .btn-copy {
+            --green: #1BFD9C;
+            padding: 4px 8px !important;
+            letter-spacing: 0.04em;
+            position: relative;
+            border-radius: 12px !important;
+            overflow: hidden;
+            transition: all 0.2s;
+            line-height: 1.2em;
+            border: 2px solid var(--green) !important;
+            background: linear-gradient(to right, rgba(27, 253, 156, 0.08) 1%, transparent 40%, transparent 60%, rgba(27, 253, 156, 0.08) 100%) !important;
+            color: #000 !important;
+            box-shadow: inset 0 0 6px rgba(27, 253, 156, 0.25), 0 0 6px 2px rgba(27, 253, 156, 0.06) !important;
+            font-weight: 800;
+            font-size: 13px;
+            z-index: 1;
+        }
+
+        .btn-copy:hover {
+            color: #82ffc9 !important;
+            box-shadow: inset 0 0 10px rgba(27, 253, 156, 0.6), 0 0 9px 3px rgba(27, 253, 156, 0.2) !important;
+        }
+
+        .btn-copy:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0;
+            border-radius: 15px;
+            background-color: rgba(27, 253, 156, 0.3);
+            z-index: -1;
+            -webkit-box-shadow: 4px 8px 19px -3px rgba(27, 253, 156, 0.4);
+            box-shadow: 4px 8px 19px -3px rgba(27, 253, 156, 0.4);
+            transition: all 250ms;
+        }
+
+        .btn-copy:active:before {
+            width: 100%;
+        }
+
+        /* Custom Clear Button Style (Red Slide Animation 10s) */
+        .btn-clear {
+            padding: 4px 8px !important;
+            border: unset !important;
+            border-radius: 12px !important;
+            color: #212121 !important;
+            z-index: 1;
+            background: #e8e8e8 !important;
+            position: relative;
+            font-weight: 800;
+            font-size: 13px;
+            -webkit-box-shadow: 3px 5px 12px -3px rgba(0,0,0,0.18);
+            box-shadow: 3px 5px 12px -3px rgba(0,0,0,0.18);
+            transition: all 180ms;
+            overflow: hidden;
+        }
+
+        .btn-clear::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0;
+            border-radius: 15px;
+            background-color: #d32f2f;
+            z-index: -1;
+            -webkit-box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
+            box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
+            transition: all 250ms;
+        }
+
+        .btn-clear:hover {
+            color: #e8e8e8 !important;
+        }
+
+        .btn-clear:hover::before {
+            width: 100%;
+        }
+
+        /* Animation: 10-second red slide on clear or copy-and-clear */
+        @keyframes clearSlide {
+            0% {
+                width: 0;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+
+        .btn-clear.animate-clear::before {
+            animation-name: clearSlide;
+            animation-duration: var(--clear-duration, 10s);
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+
+        /* Animation: Green slide on copy button click (10 seconds) */
+        @keyframes copySlide {
+            0% {
+                width: 0;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+
+        .btn-copy.animate-copy::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0;
+            border-radius: 15px;
+            background-color: rgba(27, 253, 156, 0.5);
+            z-index: -2;
+            animation-name: copySlide;
+            animation-duration: var(--copy-duration, 4s);
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+
+        .btn-copy.animate-copy {
+            color: #064e3b !important; /* dark green front color when active */
+        }
+
+        /* Countdown timer display */
+        .countdown-display {
+            font-size: 11px;
+            color: #999;
+            text-align: center;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        .btn-sound {
+            background-color: #9c27b0;
+            color: white;
+        }
+
+        .btn-sound:hover {
+            background-color: #7b1fa2;
+        }
+
+        .btn-sound.off {
+            background-color: #757575;
+        }
+
+        .status {
+            font-size: 11px;
+            padding: 8px;
+            border-radius: 4px;
+            text-align: center;
+            margin: 8px 0;
+            background-color: #f5f5f5;
+            color: #666;
+        }
+
+        .timer {
+            font-size: 10px;
+            font-weight: bold;
+            text-align: center;
+            color: #ff5722;
+        }
+
+        .history-section {
+            margin-top: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 12px;
+        }
+
+        .history-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        #historyList {
+            background-color: #fafafa;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            max-height: 120px;
+            overflow-y: auto;
+            font-size: 11px;
+        }
+
+        #historyList div {
+            padding: 6px 8px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        #historyList div:last-child {
+            border-bottom: none;
+        }
+
+        #historyList div:hover {
+            background-color: #e3f2fd;
+        }
+
+        .info-text {
+            font-size: 10px;
+            color: #999;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+                /* Button-64 style for Save Template */
+                .button-64 {
+                    align-items: center;
+                    background-image: linear-gradient(144deg,#AF40FF, #5B42F3 50%,#00DDEB);
+                    border: 0;
+                    border-radius: 8px;
+                    box-shadow: rgba(151, 65, 252, 0.2) 0 15px 30px -5px;
+                    box-sizing: border-box;
+                    color: #FFFFFF;
+                    display: flex;
+                    font-family: Arial, sans-serif;
+                    font-size: 14px;
+                    justify-content: center;
+                    line-height: 1em;
+                    max-width: 100%;
+                    min-width: 120px;
+                    padding: 3px;
+                    text-decoration: none;
+                    user-select: none;
+                    -webkit-user-select: none;
+                    touch-action: manipulation;
+                    white-space: nowrap;
+                    cursor: pointer;
+                }
+
+                .button-64:active,
+                .button-64:hover {
+                    outline: 0;
+                }
+
+                .button-64 .text {
+                    background-color: rgb(5, 6, 45);
+                    padding: 10px 18px;
+                    border-radius: 6px;
+                    width: 100%;
+                    height: 100%;
+                    transition: 300ms;
+                    display: inline-block;
+                    text-align: center;
+                }
+
+                .button-64:hover .text {
+                    background: none;
+                }
+
+                @media (min-width: 768px) {
+                    .button-64 {
+                        font-size: 16px;
+                        min-width: 160px;
+                    }
+                }
+
+        #snippetsModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #snippetsModal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+            width: 90%;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #666;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .snippets-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .snippet-item {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .snippet-item:hover {
+            background: #f0f0f0;
+            border-color: #bbb;
+        }
+
+        .snippet-name {
+            font-weight: bold;
+            font-size: 12px;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .snippet-text {
+            font-size: 11px;
+            color: #666;
+            word-break: break-word;
+        }
+
+        .snippet-action {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            padding: 2px 4px;
+            transition: all 0.2s;
+        }
+
+        .snippet-action:hover {
+            transform: scale(1.2);
+        }
+
+        .copy-btn {
+            color: #2196f3;
+        }
+
+        .favorite-btn {
+            color: #ffc107;
+        }
+
+        .delete-btn {
+            color: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="calcContainer">
+        <!-- Activation overlay (shown when not activated) -->
+        <div id="activationOverlay" role="dialog" aria-hidden="true">
+            <div class="overlay-content">
+                <h3>এক্সটেনশন এক্টিভেট করুন</h3>
+                <p>এক্টিভেশন কোড দিন অথবা 48 ঘণ্টার ডেমো চালান</p>
+                <div class="input-group">
+                    <label for="overlayActivationCode">এক্টিভেশন কোড</label>
+                    <input id="overlayActivationCode" type="text" placeholder="আপনার কোড লিখুন" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:4px;">
+                </div>
+                <div class="overlay-buttons">
+                    <button id="overlayActivateBtn" class="btn" style="background:#198754;color:#fff">এক্টিভেট করুন</button>
+                    <button id="overlayDemoBtn" class="btn" style="background:#ff9800;color:#fff">ডেমো চালান</button>
+                    <button id="overlayCloseBtn" class="btn" style="background:#f0f0f0;color:#333">বন্ধ</button>
+                </div>
+                <div style="margin-top:8px;">
+                    <a id="overlayWhatsApp" href="https://wa.me/8801838032234?text=এক্টিভেশন%20সাহায্য" target="_blank" style="text-decoration:none; margin-right:8px;">📱 WhatsApp</a>
+                    <a id="overlayFacebook" href="https://www.facebook.com/md.shariar.hossen.dinar/" target="_blank" style="text-decoration:none;">💬 Facebook</a>
+                </div>
+            </div>
+        </div>
+        <!-- (Referral feature removed) -->
+        <!-- Referral panels (moved into each tab below) -->
+        <!-- Tab Navigation -->
+        <div class="tabs-header">
+            <button class="tab-btn active" data-tab="calculator">📐 ক্যালকুলেটর</button>
+            <button class="tab-btn" data-tab="fast-paste">⚡ Fast Paste</button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- Calculator Tab -->
+            <div class="tab-pane active" id="calculator-tab">
+                <div class="calc-main">
+                <div class="header-top">
+                    <div class="header-title">
+                        <h2>📐 জমি ক্যালকুলেটর</h2>
+                        <p>অংশ = অংশের জমি ÷ মোট জমি</p>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="part">অংশ অনুযায়ী জমির পরিমান:</label>
+                    <input type="number" id="part" placeholder="0">
+                </div>
+
+                <div class="input-group">
+                    <label for="total">দাগে মোট জমির পরিমান:</label>
+                    <input type="number" id="total" placeholder="0">
+                </div>
+
+                <div class="result-box">
+                    <div class="result-label">ফলাফল (অংশ)</div>
+                    <div class="result-value" id="result">0.0000</div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-copy" id="copyBtn">📋 কপি</button>
+                    <button class="btn-clear" id="clearBtn">🗑️ ক্লিয়ার</button>
+                </div>
+
+                <div class="status" id="status">ইনপুট দিলেই ফলাফল দেখাবে</div>
+                </div>
+
+                <!-- Referral removed -->
+
+                <!-- Footer -->
+                <div style="border-top: 1px solid #eee; padding: 8px 12px; text-align: center; font-size: 12px; background: #fafafa; margin-top: 0; display: flex; justify-content: center; gap: 12px; align-items: center;">
+                    <span style="font-size:12px; color:#333; font-weight:600;">Create BY Shariar</span>
+                    <a href="https://www.facebook.com/md.shariar.hossen.dinar/" target="_blank" title="Facebook" style="display:flex; align-items:center; text-decoration:none;">
+                        <img src="../images/facebook.png" alt="fb" class="footer-icon">
+                    </a>
+                    <a href="https://wa.me/8801838032234?text=Hello%20Shariar" target="_blank" title="WhatsApp" style="display:flex; align-items:center; text-decoration:none;">
+                        <img src="../images/whatsapp.png" alt="wa" class="footer-icon">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Fast Paste Tab -->
+            <div class="tab-pane" id="fast-paste-tab">
+                <!-- Search Icon in Header -->
+                <div style="padding: 12px; display: flex; justify-content: flex-end;">
+                    <button id="searchToggleBtn" style="background: none; border: none; cursor: pointer; font-size: 16px; padding: 4px 8px; transition: all 0.2s;" title="Search">🔍</button>
+                </div>
+
+                <!-- Search Box (Hidden by default) -->
+                <div id="searchBoxContainer" style="padding: 0 12px 12px 12px; display: none;">
+                    <input type="text" id="searchInput" placeholder="Search templates..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px;">
+                </div>
+
+                <!-- Sub-tabs for Fast Paste -->
+                <div style="display: flex; gap: 0; border-bottom: 1px solid #eee; background: #fafafa; flex-wrap: wrap;">
+                    <button class="fp-subtab active" data-subtab="templates" style="flex: 1; padding: 8px; border: none; background: none; cursor: pointer; font-size: 11px; font-weight: bold; border-bottom: 3px solid #667eea; color: #667eea;">My Templates</button>
+                    <button class="fp-subtab" data-subtab="favorites" style="flex: 1; padding: 8px; border: none; background: none; cursor: pointer; font-size: 11px; font-weight: bold; border-bottom: 3px solid transparent; color: #999;">⭐ Favorites</button>
+                    <button class="fp-subtab" data-subtab="create" style="flex: 1; padding: 8px; border: none; background: none; cursor: pointer; font-size: 11px; font-weight: bold; border-bottom: 3px solid transparent; color: #999;">+ Create</button>
+                </div>
+
+                <!-- Sub-tab Content -->
+                <div style="flex: 1; overflow-y: auto; padding: 12px;">
+                    <!-- Templates Tab -->
+                    <div id="templates-subtab" class="fp-subtab-content" style="display: block;">
+                        <div id="snippetsList" class="snippets-list">
+                            <p style="text-align: center; color: #999; font-size: 12px;">কোনো template নেই</p>
+                        </div>
+                    </div>
+
+                    <!-- Favorites Tab -->
+                    <div id="favorites-subtab" class="fp-subtab-content" style="display: none;">
+                        <div id="favoritesList" class="snippets-list">
+                            <p style="text-align: center; color: #999; font-size: 12px;">কোনো favorite template নেই</p>
+                        </div>
+                    </div>
+
+                    <!-- Create Tab -->
+                    <div id="create-subtab" class="fp-subtab-content" style="display: none;">
+                        <form id="createForm" style="display: flex; flex-direction: column; gap: 12px;">
+                            <div class="form-group">
+                                <label style="font-weight: bold; font-size: 12px; margin-bottom: 4px; display: block;">Shortcut</label>
+                                <input type="text" id="snippetName" placeholder="/1,/2,/3,.1,.2,.3 এমন শর্টকার্ট ব্যবহার করুন" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; box-sizing: border-box;">
+                                <small style="color: #999; font-size: 10px;">শর্টকাট দিয়ে /1,/2,/3,.1,.2,.3 এমন দিয়ে trigger করুন</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label style="font-weight: bold; font-size: 12px; margin-bottom: 4px; display: block;">Text</label>
+                                <textarea id="snippetText" placeholder="পেস্ট করার টেক্সট..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; min-height: 80px; box-sizing: border-box; font-family: Arial, sans-serif;"></textarea>
+                            </div>
+
+                            <button id="createSaveBtn" type="submit" class="button-64" role="button"><span class="text">Save Template</span></button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Fast Paste Footer -->
+                <div style="border-top: 1px solid #eee; padding: 8px 12px; text-align: center; font-size: 12px; background: #fafafa; display: flex; justify-content: center; gap: 12px; align-items: center;">
+                    <span style="font-size:12px; color:#333; font-weight:600;">Create BY Shariar</span>
+                    <a href="https://www.facebook.com/md.shariar.hossen.dinar/" target="_blank" title="Facebook" style="display:flex; align-items:center; text-decoration:none;">
+                        <img src="../images/facebook.png" alt="fb" class="footer-icon">
+                    </a>
+                    <a href="https://wa.me/8801838032234?text=Hello%20Shariar" target="_blank" title="WhatsApp" style="display:flex; align-items:center; text-decoration:none;">
+                        <img src="../images/whatsapp.png" alt="wa" class="footer-icon">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../activation.js"></script>
+    <script src="calculator-simple.js"></script>
+</body>
+</html>

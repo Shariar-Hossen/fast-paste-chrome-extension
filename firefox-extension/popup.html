@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fast Paste</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Activation Screen (shown if not activated) -->
+    <div id="activationScreen" class="activation-screen hidden">
+      <div class="activation-card">
+        <div class="activation-header">
+          <h1>🔐 Fast Paste</h1>
+          <p>Premium Text Expansion Tool</p>
+        </div>
+
+        <div class="activation-body">
+          <p class="activation-title">এক্সটেনশন এক্টিভেট করুন</p>
+          <p class="activation-subtitle">Premium ফিচার আনলক করতে এক্টিভেশন কোড প্রবেশ করুন</p>
+
+          <form id="activationForm">
+            <div class="form-group">
+              <label for="activationCode">এক্টিভেশন কোড</label>
+              <input 
+                type="text" 
+                id="activationCode" 
+                placeholder="উদাহরণ: ABC123XYZ" 
+                autocomplete="off"
+                style="text-transform: uppercase; letter-spacing: 2px; font-weight: bold;"
+              >
+              <small>আপনার কাছ থেকে পাওয়া কোডটি এখানে প্রবেশ করুন এবং এন্টার চাপুন</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary activation-btn">
+              ✓ এক্টিভেট করুন
+            </button>
+          </form>
+
+          <div id="activationMessage" class="activation-message hidden"></div>
+
+          <div style="display:flex; gap:8px; justify-content:center; margin-top:10px;">
+            <a id="contactWhatsApp" class="btn btn-secondary" href="https://wa.me/8801838032234?text=%E0%A6%8F%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%9F%E0%A6%BF%E0%A6%A8%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%8F%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%9F%E0%A6%BF%E0%A6%AD%E0%A7%87%20%E0%A6%95%E0%A7%8B%E0%A6%A1%20%E0%A6%AC%E0%A6%A8%E0%A6%BE%E0%A6%AD%E0%A6%BE%E0%A6%B0%20%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A3%20%28%29" target="_blank" style="text-decoration:none;">
+              📱 WhatsApp
+            </a>
+            <a id="contactFacebook" class="btn btn-secondary" href="https://www.facebook.com/md.shariar.hossen.dinar/" target="_blank" style="text-decoration:none;">
+              💬 Facebook
+            </a>
+          </div>
+          <div style="text-align: center; margin: 12px 0; color: #999;">
+            <small>বা</small>
+          </div>
+
+          <button id="demoBtn" class="btn btn-secondary" style="width: 100%;">
+            ⏱️ ডেমো চালান (48 ঘণ্টা)
+          </button>
+
+          <div class="activation-info">
+            <h3>🎯 Premium ফিচার:</h3>
+            <ul>
+              <li>✅ Unlimited Templates</li>
+              <li>✅ Cloud Sync</li>
+              <li>✅ Template Categories</li>
+              <li>✅ Favorites System</li>
+              <li>✅ Import/Export</li>
+              <li>✅ Custom Shortcuts</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App (shown if activated) -->
+    <div id="mainApp" class="main-app hidden">
+    <header>
+      <div>
+        <h1>Fast Paste</h1>
+      </div>
+      <div class="header-actions">
+        <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search templates...">
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="snippets">My Templates</button>
+      <button class="tab-btn" data-tab="favorites">⭐ Favorites</button>
+      <button class="tab-btn" data-tab="create">+ Create</button>
+      <button class="tab-btn" data-tab="settings">⚙️</button>
+    </div>
+
+    <div class="tab-content">
+      <!-- Snippets Tab -->
+      <div id="snippets-tab" class="tab-pane active">
+        <div id="snippetsList" class="snippets-list">
+          <div class="empty-state">
+            <p>No templates yet. Create one to get started!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Create Tab -->
+      <div id="create-tab" class="tab-pane">
+        <form id="createForm">
+          <div class="form-group">
+            <label for="snippetName">Shortcut</label>
+            <input type="text" id="snippetName" placeholder="e.g., /greet" required>
+            <small>Trigger this template by typing the shortcut</small>
+          </div>
+
+          <div class="form-group">
+            <label for="snippetCategory">Category</label>
+            <select id="snippetCategory">
+              <option value="general">General</option>
+              <option value="email">Email</option>
+              <option value="work">Work</option>
+              <option value="personal">Personal</option>
+              <option value="code">Code</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="snippetFolder">Folder</label>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <select id="snippetFolder">
+                <option value="default">Default</option>
+              </select>
+              <button type="button" id="newFolderBtn" class="btn btn-secondary" style="padding: 6px 10px; font-size: 12px; white-space: nowrap;">+ New</button>
+            </div>
+            <small>Organize your templates into folders</small>
+          </div>
+
+          <div class="form-group">
+            <label for="snippetText">Text</label>
+            <textarea id="snippetText" placeholder="What should be pasted when you type the shortcut?" required></textarea>
+            <small>Use {cursor} to position cursor, {date} for date, {time} for time, {clipboard} for clipboard content</small>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox">
+              <input type="checkbox" id="snippetFavorite">
+              <span>⭐ Add to Favorites</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Save Template</button>
+        </form>
+      </div>
+
+      <!-- Favorites Tab -->
+      <div id="favorites-tab" class="tab-pane">
+        <div id="favoritesList" class="snippets-list">
+          <div class="empty-state">
+            <p>No favorite templates yet. Star your most used templates!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Tab -->
+      <div id="settings-tab" class="tab-pane">
+        <div class="settings-panel">
+          <div class="settings-section">
+            <h3>Templates</h3>
+            <button id="exportBtn" class="btn btn-secondary">📥 Export All</button>
+            <button id="importBtn" class="btn btn-secondary">📤 Import</button>
+            <button id="clearAllBtn" class="btn btn-danger" style="margin-top: 8px;">🗑️ Clear All</button>
+          </div>
+
+          <div class="settings-section">
+            <h3>Keyboard Shortcut Trigger</h3>
+            <label class="radio-group">
+              <input type="radio" name="triggerType" value="space" checked>
+              <span>Space key (default)</span>
+            </label>
+            <label class="radio-group">
+              <input type="radio" name="triggerType" value="enter">
+              <span>Enter key</span>
+            </label>
+            <label class="radio-group">
+              <input type="radio" name="triggerType" value="both">
+              <span>Both Space & Enter</span>
+            </label>
+          </div>
+
+          <div class="settings-section">
+            <h3>Statistics</h3>
+            <p>Total Templates: <strong id="totalStats">0</strong></p>
+            <p>Favorites: <strong id="favoritesStats">0</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Edit Template</h2>
+          <button class="close-btn">&times;</button>
+        </div>
+        <form id="editForm">
+          <div class="form-group">
+            <label for="editName">Shortcut</label>
+            <input type="text" id="editName" required>
+          </div>
+          <div class="form-group">
+            <label for="editText">Text</label>
+            <textarea id="editText" required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Update</button>
+            <button type="button" class="btn btn-danger" id="deleteBtn">Delete</button>
+            <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRICT Activation System - Must load FIRST -->
+  <script src="activation-strict.js"></script>
+  <!-- Machine Binding Manager - for device/profile tracking -->
+  <script src="machine-binding.js"></script>
+  <!-- Legacy activation for compatibility (can remove later) -->
+  <script src="activation.js"></script>
+  <!-- Main popup logic (depends on activation) -->
+  <script src="popup.js"></script>
+</body>
+</html>

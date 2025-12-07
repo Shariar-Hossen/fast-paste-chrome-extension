@@ -1,0 +1,19 @@
+Fast Paste — Save time by pasting templates, replies and snippets instantly.
+
+Features:
+- Create unlimited templates with shortcuts (e.g. /greet)
+- Cloud sync using Chrome Sync for templates across devices
+- Favorites, categories, and folders for organization
+- Fast Copy & Auto-clear for quick calculations (built-in calculator)
+- Secure: user content escaped before rendering, minimal permissions
+
+How it works:
+- Create a template and assign a shortcut. When typing the shortcut in a supported field or using the extension UI, template content is pasted instantly.
+
+Notes:
+- Demo mode allows 48-hour trial per device/profile (one-time per browser installation by design).
+- Activation codes unlock premium features across profiles in the same browser.
+
+Support & Contact:
+- WhatsApp: +8801838032234
+- Facebook: https://www.facebook.com/md.shariar.hossen.dinar/

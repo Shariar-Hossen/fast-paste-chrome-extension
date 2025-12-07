@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fast Paste - Admin Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px 40px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 0.95em;
+      opacity: 0.9;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 30px 40px;
+    }
+
+    .card {
+      background: #f8f9fa;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .card h2 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 1.3em;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      color: #555;
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 0.9em;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95em;
+      font-family: monospace;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 0.95em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      margin-left: 10px;
+    }
+
+    .btn-danger {
+      background: #dc3545;
+      margin-left: 10px;
+    }
+
+    .btn-success {
+      background: #28a745;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 0.85em;
+    }
+
+    .code-list {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .code-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 12px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+      border-left: 4px solid #667eea;
+    }
+
+    .code-item.revoked {
+      background: #fee;
+      border-left-color: #dc3545;
+      opacity: 0.7;
+    }
+
+    .code-info {
+      flex: 1;
+    }
+
+    .code-number {
+      font-family: monospace;
+      font-weight: 700;
+      color: #333;
+      font-size: 1.1em;
+    }
+
+    .code-meta {
+      font-size: 0.85em;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    .code-status {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .status-active {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .status-revoked {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .status-used {
+      background: #d1ecf1;
+      color: #0c5460;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 5px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: white;
+      padding: 15px;
+      border-radius: 6px;
+      text-align: center;
+      border: 1px solid #e0e0e0;
+    }
+
+    .stat-number {
+      font-size: 2em;
+      font-weight: 700;
+      color: #667eea;
+    }
+
+    .stat-label {
+      color: #666;
+      font-size: 0.9em;
+      margin-top: 5px;
+    }
+
+    .alert {
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      border-left: 4px solid;
+    }
+
+    .alert-success {
+      background: #d4edda;
+      border-left-color: #28a745;
+      color: #155724;
+    }
+
+    .alert-error {
+      background: #f8d7da;
+      border-left-color: #dc3545;
+      color: #721c24;
+    }
+
+    .alert-info {
+      background: #d1ecf1;
+      border-left-color: #17a2b8;
+      color: #0c5460;
+    }
+
+    .grid-full {
+      grid-column: 1 / -1;
+    }
+
+    .export-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 90%;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .close-modal {
+      float: right;
+      font-size: 1.5em;
+      cursor: pointer;
+      color: #999;
+    }
+
+    .close-modal:hover {
+      color: #333;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table th {
+      background: #f0f0f0;
+      padding: 10px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 2px solid #ddd;
+    }
+
+    table td {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    table tr:hover {
+      background: #f9f9f9;
+    }
+
+    .copy-btn {
+      background: #6c757d;
+      padding: 4px 8px;
+      font-size: 0.8em;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      header h1 {
+        font-size: 1.8em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔐 Fast Paste Admin Dashboard</h1>
+      <p>Activation Code Management & Tracking</p>
+    </header>
+
+    <div class="dashboard">
+      <!-- STATS -->
+      <div class="stats grid-full">
+        <div class="stat-box">
+          <div class="stat-number" id="totalCodes">0</div>
+          <div class="stat-label">মোট কোড</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="activeCodes">0</div>
+          <div class="stat-label">সক্রিয় কোড</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="usedCodes">0</div>
+          <div class="stat-label">ব্যবহৃত কোড</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="revokedCodes">0</div>
+          <div class="stat-label">বাতিলকৃত কোড</div>
+        </div>
+      </div>
+
+      <!-- ALERTS -->
+      <div id="alertContainer" class="grid-full"></div>
+
+      <!-- GENERATE CODES -->
+      <div class="card">
+        <h2>🔑 কোড জেনারেট করুন</h2>
+        <div class="form-group">
+          <label for="userName">ব্যবহারকারীর নাম *</label>
+          <input type="text" id="userName" placeholder="উদাহরণ: রহিম আহমেদ">
+        </div>
+        <div class="form-group">
+          <label for="userEmail">ইমেইল / যোগাযোগ *</label>
+          <input type="email" id="userEmail" placeholder="email@example.com অথবা ফোন নম্বর">
+        </div>
+        <div class="form-group">
+          <label for="userNotes">নোট (ঐচ্ছিক)</label>
+          <textarea id="userNotes" placeholder="এই ব্যবহারকারী সম্পর্কে যেকোনো নোট..."></textarea>
+        </div>
+        <button onclick="generateCodeForUser()">✓ কোড জেনারেট করুন</button>
+        <button class="btn-secondary" onclick="generateMultipleCodes()">+ বাল্ক জেনারেট করুন</button>
+      </div>
+
+      <!-- CODE TRACKER -->
+      <div class="card">
+        <h2>📊 কোড ট্র্যাকার</h2>
+        <div class="form-group">
+          <input type="text" id="searchCodes" placeholder="কোড বা নাম খুঁজুন...">
+        </div>
+        <div class="form-group">
+          <label>ফিল্টার:</label>
+          <select id="filterStatus" onchange="filterCodes()">
+            <option value="all">সব</option>
+            <option value="active">সক্রিয়</option>
+            <option value="used">ব্যবহৃত</option>
+            <option value="revoked">বাতিলকৃত</option>
+          </select>
+        </div>
+        <div class="code-list" id="codeList">
+          <p style="color: #999; text-align: center;">কোড এখনো তৈরি হয়নি</p>
+        </div>
+        <div class="export-buttons">
+          <button class="btn-success" onclick="exportAsCSV()">📥 CSV এ রপ্তানি</button>
+          <button class="btn-success" onclick="exportAsJSON()">📥 JSON এ রপ্তানি</button>
+        </div>
+      </div>
+
+      <!-- REVOCATION SYSTEM -->
+      <div class="card">
+        <h2>⛔ কোড বাতিল করুন</h2>
+        <div class="form-group">
+          <label for="revokeCode">বাতিল করার কোড নির্বাচন করুন *</label>
+          <select id="revokeCode">
+            <option value="">-- সক্রিয় কোড চয়ন করুন --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="revocationReason">বাতিলকরণের কারণ *</label>
+          <textarea id="revocationReason" placeholder="উদাহরণ: সন্দেহজনক কার্যকলাপ, ব্যবহারকারী অনুরোধ, ইত্যাদি"></textarea>
+        </div>
+        <button class="btn-danger" onclick="revokeCode()">⛔ কোড বাতিল করুন</button>
+        <p style="color: #666; margin-top: 15px; font-size: 0.9em;">
+          ⚠️ সতর্কতা: বাতিলকৃত কোড আর কাজ করবে না। নতুন ZIP তৈরি করতে হবে।
+        </p>
+      </div>
+
+      <!-- INSTRUCTIONS -->
+      <div class="card grid-full">
+        <h2>📖 নির্দেশাবলী</h2>
+        <ol style="color: #666; line-height: 1.8;">
+          <li><strong>কোড জেনারেট করুন:</strong> প্রতিটি ব্যবহারকারীর জন্য অনন্য কোড তৈরি করুন (পাশের ফর্মে)</li>
+          <li><strong>কোড ট্র্যাক করুন:</strong> সব কোড এবং ব্যবহারকারীর তথ্য নীচে দেখা যাবে</li>
+          <li><strong>কোড বিতরণ করুন:</strong> প্রতিটি ব্যবহারকারীর নিজস্ব ZIP এবং কোড দিন</li>
+          <li><strong>সন্দেহজনক কার্যকলাপ:</strong> যদি কোনো সমস্যা দেখেন, কোড বাতিল করুন এবং নতুন ZIP তৈরি করুন</li>
+          <li><strong>ব্যাকআপ রাখুন:</strong> নিয়মিত CSV/JSON এ রপ্তানি করে রেকর্ড সংরক্ষণ করুন</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- BULK GENERATE MODAL -->
+  <div id="bulkModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeBulkModal()">&times;</span>
+      <h3>বাল্ক কোড জেনারেট করুন</h3>
+      <div class="form-group">
+        <label for="bulkCount">কতটি কোড?</label>
+        <input type="number" id="bulkCount" value="10" min="1" max="100">
+      </div>
+      <div class="form-group">
+        <label for="bulkPrefix">প্রিফিক্স (ঐচ্ছিক)</label>
+        <input type="text" id="bulkPrefix" placeholder="উদাহরণ: USER- বা ফাঁকা রাখুন">
+      </div>
+      <button onclick="generateBulk()" class="btn-success">✓ জেনারেট করুন</button>
+    </div>
+  </div>
+
+  <script>
+    // Local storage তে সব ডেটা রাখি
+    const STORAGE_KEY = 'fastpaste_admin_codes';
+
+    // Data structure
+    let allCodes = [];
+
+    // Load data on page load
+    window.onload = () => {
+      loadCodes();
+      updateStats();
+      renderCodeList();
+      updateRevokeDropdown();
+    };
+
+    // Save to localStorage
+    function saveCodes() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(allCodes));
+    }
+
+    // Load from localStorage
+    function loadCodes() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      allCodes = saved ? JSON.parse(saved) : [];
+    }
+
+    // Generate unique code
+    function generateCode() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    // Generate code for single user
+    function generateCodeForUser() {
+      const name = document.getElementById('userName').value.trim();
+      const email = document.getElementById('userEmail').value.trim();
+      const notes = document.getElementById('userNotes').value.trim();
+
+      if (!name || !email) {
+        showAlert('ত্রুটি: নাম এবং ইমেইল উভয়ই প্রয়োজন', 'error');
+        return;
+      }
+
+      // Generate unique code
+      let code;
+      do {
+        code = generateCode();
+      } while (allCodes.find(c => c.code === code));
+
+      const codeObj = {
+        code,
+        userName: name,
+        userEmail: email,
+        notes,
+        status: 'active',
+        createdAt: new Date().toISOString(),
+        usedAt: null,
+        revokedAt: null,
+        revocationReason: null,
+        activationDevice: null
+      };
+
+      allCodes.push(codeObj);
+      saveCodes();
+      updateStats();
+      renderCodeList();
+      updateRevokeDropdown();
+
+      // Show success
+      showAlert(`✅ কোড সফলভাবে তৈরি হয়েছে: <strong>${code}</strong>`, 'success');
+
+      // Clear form
+      document.getElementById('userName').value = '';
+      document.getElementById('userEmail').value = '';
+      document.getElementById('userNotes').value = '';
+    }
+
+    // Generate multiple codes
+    function generateMultipleCodes() {
+      document.getElementById('bulkModal').classList.add('active');
+    }
+
+    function closeBulkModal() {
+      document.getElementById('bulkModal').classList.remove('active');
+    }
+
+    function generateBulk() {
+      const count = parseInt(document.getElementById('bulkCount').value) || 10;
+      const prefix = document.getElementById('bulkPrefix').value.trim();
+
+      const codes = [];
+      for (let i = 0; i < count; i++) {
+        let code;
+        do {
+          code = generateCode();
+        } while (allCodes.find(c => c.code === code) || codes.find(c => c === code));
+        codes.push(code);
+      }
+
+      codes.forEach(code => {
+        allCodes.push({
+          code,
+          userName: `${prefix}User ${allCodes.length + 1}`,
+          userEmail: `user${allCodes.length + 1}@local`,
+          notes: 'বাল্ক জেনারেট করা',
+          status: 'active',
+          createdAt: new Date().toISOString(),
+          usedAt: null,
+          revokedAt: null,
+          revocationReason: null,
+          activationDevice: null
+        });
+      });
+
+      saveCodes();
+      updateStats();
+      renderCodeList();
+      updateRevokeDropdown();
+
+      showAlert(`✅ ${count}টি কোড সফলভাবে তৈরি হয়েছে`, 'success');
+      closeBulkModal();
+    }
+
+    // Update stats
+    function updateStats() {
+      document.getElementById('totalCodes').textContent = allCodes.length;
+      document.getElementById('activeCodes').textContent = allCodes.filter(c => c.status === 'active').length;
+      document.getElementById('usedCodes').textContent = allCodes.filter(c => c.status === 'used').length;
+      document.getElementById('revokedCodes').textContent = allCodes.filter(c => c.status === 'revoked').length;
+    }
+
+    // Render code list
+    function renderCodeList() {
+      const list = document.getElementById('codeList');
+      const search = document.getElementById('searchCodes').value.toLowerCase();
+      const filter = document.getElementById('filterStatus').value;
+
+      let filtered = allCodes.filter(c => {
+        const matchSearch = !search || c.code.toLowerCase().includes(search) || c.userName.toLowerCase().includes(search);
+        const matchFilter = filter === 'all' || c.status === filter;
+        return matchSearch && matchFilter;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<p style="color: #999; text-align: center;">কোন কোড পাওয়া যায়নি</p>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(c => `
+        <div class="code-item ${c.status === 'revoked' ? 'revoked' : ''}">
+          <div class="code-info">
+            <div class="code-number">${c.code}</div>
+            <div class="code-meta">👤 ${c.userName} | 📧 ${c.userEmail}</div>
+            <div class="code-meta">📅 ${new Date(c.createdAt).toLocaleDateString('bn-BD')}</div>
+            ${c.notes ? `<div class="code-meta">📝 ${c.notes}</div>` : ''}
+            ${c.revocationReason ? `<div class="code-meta" style="color: #dc3545;">❌ কারণ: ${c.revocationReason}</div>` : ''}
+          </div>
+          <div class="code-status ${c.status === 'active' ? 'status-active' : c.status === 'revoked' ? 'status-revoked' : 'status-used'}">
+            ${c.status === 'active' ? 'সক্রিয়' : c.status === 'revoked' ? 'বাতিলকৃত' : 'ব্যবহৃত'}
+          </div>
+          <div class="action-buttons">
+            <button class="btn-small copy-btn" onclick="copyToClipboard('${c.code}')">কপি</button>
+            ${c.status === 'active' ? `<button class="btn-small btn-danger" onclick="markAsRevoked('${c.code}')">বাতিল</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Filter codes
+    function filterCodes() {
+      renderCodeList();
+    }
+
+    // Search codes
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('searchCodes');
+      if (searchInput) {
+        searchInput.addEventListener('input', renderCodeList);
+      }
+    });
+
+    // Copy to clipboard
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        showAlert(`✅ কপি হয়েছে: ${text}`, 'success');
+      });
+    }
+
+    // Mark as revoked
+    function markAsRevoked(code) {
+      const codeObj = allCodes.find(c => c.code === code);
+      if (codeObj) {
+        document.getElementById('revokeCode').value = code;
+        // Scroll to revocation section
+        document.querySelector('.card:nth-child(4)').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Revoke code
+    function revokeCode() {
+      const code = document.getElementById('revokeCode').value;
+      const reason = document.getElementById('revocationReason').value.trim();
+
+      if (!code || !reason) {
+        showAlert('ত্রুটি: কোড এবং কারণ উভয়ই প্রয়োজন', 'error');
+        return;
+      }
+
+      const codeObj = allCodes.find(c => c.code === code);
+      if (codeObj) {
+        codeObj.status = 'revoked';
+        codeObj.revokedAt = new Date().toISOString();
+        codeObj.revocationReason = reason;
+        saveCodes();
+        updateStats();
+        renderCodeList();
+        updateRevokeDropdown();
+
+        showAlert(`⛔ কোড বাতিল করা হয়েছে: ${code}`, 'success');
+        document.getElementById('revokeCode').value = '';
+        document.getElementById('revocationReason').value = '';
+      }
+    }
+
+    // Update revoke dropdown
+    function updateRevokeDropdown() {
+      const select = document.getElementById('revokeCode');
+      const activeCodes = allCodes.filter(c => c.status === 'active');
+
+      select.innerHTML = '<option value="">-- সক্রিয় কোড চয়ন করুন --</option>' +
+        activeCodes.map(c => `<option value="${c.code}">${c.code} (${c.userName})</option>`).join('');
+    }
+
+    // Export as CSV
+    function exportAsCSV() {
+      const header = ['কোড', 'ব্যবহারকারী', 'যোগাযোগ', 'অবস্থা', 'তৈরির তারিখ', 'নোট'];
+      const rows = allCodes.map(c => [
+        c.code,
+        c.userName,
+        c.userEmail,
+        c.status === 'active' ? 'সক্রিয়' : c.status === 'revoked' ? 'বাতিলকৃত' : 'ব্যবহৃত',
+        new Date(c.createdAt).toLocaleDateString('bn-BD'),
+        c.notes || ''
+      ]);
+
+      let csv = header.join(',') + '\n';
+      csv += rows.map(row => row.map(cell => `"${cell}"`).join(',')).join('\n');
+
+      downloadFile(csv, 'fastpaste-codes.csv', 'text/csv');
+    }
+
+    // Export as JSON
+    function exportAsJSON() {
+      downloadFile(JSON.stringify(allCodes, null, 2), 'fastpaste-codes.json', 'application/json');
+    }
+
+    // Download file
+    function downloadFile(content, filename, type) {
+      const blob = new Blob([content], { type });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      window.URL.revokeObjectURL(url);
+      showAlert(`📥 ডাউনলোড করা হয়েছে: ${filename}`, 'success');
+    }
+
+    // Show alert
+    function showAlert(message, type) {
+      const container = document.getElementById('alertContainer');
+      const alert = document.createElement('div');
+      alert.className = `alert alert-${type} grid-full`;
+      alert.innerHTML = message;
+      container.appendChild(alert);
+
+      setTimeout(() => alert.remove(), 4000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+Screenshots to capture for Chrome Web Store (recommend 2-4):
+
+1) Main side panel open (Calculator tab)
+   - Show the calculator, copy and clear buttons, status line, and footer.
+   - Resolution: 1280x800 or higher; capture the whole sidepanel area.
+
+2) Fast Paste templates list
+   - Show several templates, favorite star, edit/copy/delete actions.
+   - Highlight Save Template button styled (button-64).
+
+3) Create Template modal / form
+   - Show create form with shortcut and text filled.
+
+4) Activation overlay
+   - Show activation overlay with Activate and Demo buttons (WhatsApp/Facebook links visible).
+
+Tips:
+- Remove any personal data from templates before capturing screenshots.
+- Use light theme backgrounds for clarity.
+- Save images as PNG and name them:
+  - screenshot_1_calculator.png
+  - screenshot_2_templates.png
+  - screenshot_3_create.png
+  - screenshot_4_activation.png
+
+Include these files in the Store assets when uploading.
