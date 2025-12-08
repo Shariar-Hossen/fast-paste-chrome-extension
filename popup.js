@@ -21,6 +21,7 @@ class SnippetManager {
         return;
       }
       
+      // Activated: Show main app
       this.showMainApp();
       await this.loadSnippets();
       await this.loadSettings();
@@ -28,7 +29,8 @@ class SnippetManager {
       this.renderSnippets();
       this.renderFavorites();
       this.updateStats();
-      // Listen for external changes to snippets (from other pages/tabs)
+      
+      // Listen for external changes
       try {
         chrome.storage.onChanged.addListener((changes, areaName) => {
           try {
@@ -53,15 +55,45 @@ class SnippetManager {
   }
 
   async checkActivation() {
-    // Ensure ActivationManager has checked storage and updated its state
-    if (activationManager && typeof activationManager.checkActivation === 'function') {
-      try {
-        await activationManager.checkActivation();
-      } catch (e) {
-        console.error('activationManager.checkActivation failed', e);
+    try {
+      // Check if activated in strict manager
+      if (activationManager && typeof activationManager.checkActivation === 'function') {
+        try {
+          await activationManager.checkActivation();
+        } catch (e) {
+          console.error('activationManager.checkActivation failed', e);
+        }
       }
+      
+      // If activated, we're done
+      if (activationManager && activationManager.isActivated) {
+        this.isActivated = true;
+        return;
+      }
+
+      // Check demo status
+      const demoStarted = await this.getDemoStartedTime();
+      if (!demoStarted) {
+        this.isActivated = false;
+        return;
+      }
+
+      // Demo started, check if expired
+      const now = Date.now();
+      const elapsed = now - demoStarted;
+      const DEMO_TIME_MS = 48 * 60 * 60 * 1000; // 48 hours
+
+      if (elapsed < DEMO_TIME_MS) {
+        // Demo active
+        this.isActivated = true;
+      } else {
+        // Demo expired
+        this.isActivated = false;
+      }
+    } catch (e) {
+      console.error('checkActivation error', e);
+      this.isActivated = false;
     }
-    this.isActivated = !!(activationManager && activationManager.isActivated);
   }
 
   showActivationScreen() {
@@ -71,6 +103,9 @@ class SnippetManager {
       if (screen) screen.classList.remove('hidden');
       if (app) app.classList.add('hidden');
       
+      // Check demo status
+      this.updateActivationScreenContent();
+      
       const form = document.getElementById('activationForm');
       if (form) form.addEventListener('submit', (e) => this.handleActivation(e));
 
@@ -78,8 +113,73 @@ class SnippetManager {
       if (demoBtn) {
         demoBtn.addEventListener('click', () => this.startDemo());
       }
+
+      const activateFromDemo = document.getElementById('activateNowFromDemo');
+      if (activateFromDemo) {
+        activateFromDemo.addEventListener('click', () => {
+          document.getElementById('demoActiveScreen').classList.add('hidden');
+          document.getElementById('activationFormScreen').classList.remove('hidden');
+        });
+      }
+
+      const activateFromExpired = document.getElementById('activateNowFromExpired');
+      if (activateFromExpired) {
+        activateFromExpired.addEventListener('click', () => {
+          document.getElementById('demoExpiredScreen').classList.add('hidden');
+          document.getElementById('activationFormScreen').classList.remove('hidden');
+        });
+      }
     } catch (e) {
       console.error('showActivationScreen error', e);
+    }
+  }
+
+  async updateActivationScreenContent() {
+    try {
+      const demoStarted = await this.getDemoStartedTime();
+      
+      if (!demoStarted) {
+        // Never started demo - show activation form screen
+        document.getElementById('demoActiveScreen').classList.add('hidden');
+        document.getElementById('demoExpiredScreen').classList.add('hidden');
+        document.getElementById('activationFormScreen').classList.remove('hidden');
+        return;
+      }
+
+      const now = Date.now();
+      const elapsed = now - demoStarted;
+      const DEMO_TIME_MS = 48 * 60 * 60 * 1000; // 48 hours
+
+      if (elapsed < DEMO_TIME_MS) {
+        // Demo active - show demo active screen
+        document.getElementById('demoActiveScreen').classList.remove('hidden');
+        document.getElementById('demoExpiredScreen').classList.add('hidden');
+        document.getElementById('activationFormScreen').classList.add('hidden');
+        
+        // Update timer
+        const timeLeft = DEMO_TIME_MS - elapsed;
+        const hours = Math.floor(timeLeft / (60 * 60 * 1000));
+        const minutes = Math.floor((timeLeft % (60 * 60 * 1000)) / (60 * 1000));
+        document.getElementById('demoTimeLeft').textContent = `⏳ ${hours}h ${minutes}m বাকি`;
+      } else {
+        // Demo expired - show demo expired screen (no demo button)
+        document.getElementById('demoActiveScreen').classList.add('hidden');
+        document.getElementById('demoExpiredScreen').classList.remove('hidden');
+        document.getElementById('activationFormScreen').classList.add('hidden');
+      }
+    } catch (e) {
+      console.error('updateActivationScreenContent error', e);
+      document.getElementById('activationFormScreen').classList.remove('hidden');
+    }
+  }
+
+  async getDemoStartedTime() {
+    try {
+      const data = await chrome.storage.local.get('demoStartedAt');
+      return data.demoStartedAt || null;
+    } catch (e) {
+      console.error('getDemoStartedTime error', e);
+      return null;
     }
   }
 

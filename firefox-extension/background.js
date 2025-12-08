@@ -29,15 +29,18 @@ try {
     });
   } catch (e) { }
   // Helper: show a simple notification for demo reminders
-  function createDemoNotification(title, message) {
+  function createDemoNotification(title, message, isExpired = false) {
     try {
       if (chrome.notifications && chrome.notifications.create) {
-        chrome.notifications.create({
+        const notifyOptions = {
           type: 'basic',
           iconUrl: 'images/icon48.png',
           title: title,
-          message: message
-        });
+          message: message,
+          requireInteraction: isExpired
+        };
+        
+        chrome.notifications.create(notifyOptions);
       }
     } catch (e) {
       console.error('createDemoNotification failed', e);

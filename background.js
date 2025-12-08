@@ -26,15 +26,18 @@ try {
     });
   } catch (e) { }
   // Helper: show a simple notification for demo reminders
-  function createDemoNotification(title, message) {
+  function createDemoNotification(title, message, isExpired = false) {
     try {
       if (chrome.notifications && chrome.notifications.create) {
-        chrome.notifications.create({
+        const notifyOptions = {
           type: 'basic',
           iconUrl: 'images/icon48.png',
           title: title,
-          message: message
-        });
+          message: message,
+          requireInteraction: isExpired // Only require interaction for expired (user must click OK)
+        };
+        
+        chrome.notifications.create(notifyOptions);
       }
     } catch (e) {
       console.error('createDemoNotification failed', e);
@@ -108,7 +111,7 @@ try {
           chrome.alarms.create('demo_notify', { periodInMinutes: 120 });
           // store demo start time
           try { chrome.storage.local.set({ demoStartedAt: Date.now() }); } catch (e) {}
-          createDemoNotification('Demo started — try premium features', 'You have 48 hours demo access. Activate Fast Paste for premium features.');
+          createDemoNotification('⏱️ ডেমো মোড সক্রিয়', 'এক্টিভেশন কোড দিন\nঅথবা\n48 ঘণ্টার ডেমো চালান।\n\nএক্টিভেশন করুন।\nযোগাযোগ করুন - হোয়াটসঅ্যাপ অথবা ফেসবুকে।');
           sendResponse({ success: true });
         } catch (e) {
           console.error('startDemo error', e);
@@ -272,9 +275,13 @@ try {
                   const start = (d && d.demoStartedAt) || 0;
                   const now = Date.now();
                   const twoDays = 48 * 60 * 60 * 1000;
+                  
                   if (start && (now - start) < twoDays) {
-                    createDemoNotification('এক্টিভেশন কোড দিন', 'এক্টিভেশন কোড দিন\nঅথবা\n48 ঘণ্টার ডেমো চালান।\n\nযোগাযোগ করুন\nহোয়াটসঅ্যাপ অথবা ফেসবুকে।');
+                    // Demo still active
+                    createDemoNotification('⏱️ ডেমো সক্রিয়', 'এক্টিভেশন কোড দিন\nঅথবা\n48 ঘণ্টার ডেমো চালান।\n\nএক্টিভেশন করুন।\nযোগাযোগ করুন - হোয়াটসঅ্যাপ অথবা ফেসবুকে।', false);
                   } else {
+                    // Demo expired
+                    createDemoNotification('⏹️ ডেমো শেষ', 'এক্টিভেশন করুন।\n\nযোগাযোগ করুন - হোয়াটসঅ্যাপ অথবা ফেসবুকে।', true);
                     try { chrome.alarms.clear('demo_notify'); } catch (e) { console.error('clear demo_notify failed', e); }
                   }
                 } catch (e) { console.error('demo_notify inner error', e); }
