@@ -17,8 +17,16 @@ class StrictActivationManager {
 
     
     await this.verifyIntegrity();
-    
-    
+
+    // Initialize machine binding manager (if available)
+    try {
+      if (typeof machineBindingManager !== 'undefined' && machineBindingManager && typeof machineBindingManager.initialize === 'function') {
+        await machineBindingManager.initialize();
+      }
+    } catch (e) {
+      console.warn('[StrictActivation] machineBinding init failed', e);
+    }
+
     await this.checkActivation();
     
     this.activationChecked = true;
@@ -94,24 +102,41 @@ class StrictActivationManager {
 
   
   async checkActivation() {
-    try {
-      const data = await chrome.storage.sync.get('activation');
-      
-      if (data.activation && data.activation.code && data.activation.hash) {
-        const isValid = this.validateActivationData(data.activation);
-        if (isValid) {
-          this.isActivated = true;
-          console.log('[StrictActivation] Extension is activated');
-          return;
+    // Check local activation first
+    const data = await chrome.storage.sync.get('activation');
+    const localActivation = data.activation;
+
+    if (localActivation && localActivation.code && localActivation.hash) {
+      const isValid = this.validateActivationData(localActivation);
+      if (isValid) {
+        // If a license server is configured, verify binding matches
+        const licenseServerUrl = await this.getLicenseServerUrl();
+        if (licenseServerUrl) {
+          try {
+            const status = await this.queryLicenseStatus(licenseServerUrl, localActivation.code);
+            const currentBinding = this.getCurrentBindingSafe();
+            if (status && (!status.bound_to || status.bound_to === currentBinding)) {
+              this.isActivated = true;
+              return;
+            }
+            // Bound to a different device
+            this.isActivated = false;
+            return;
+          } catch (e) {
+            // If server check fails, fall back to local validation
+            console.warn('[StrictActivation] license server check failed, falling back to local validation', e);
+            this.isActivated = true;
+            return;
+          }
         }
+
+        // No license server configured — accept local activation
+        this.isActivated = true;
+        return;
       }
-      
-      this.isActivated = false;
-      console.log('[StrictActivation] Extension NOT activated - full access denied');
-    } catch (e) {
-      console.error('[StrictActivation] Activation check error:', e);
-      this.isActivated = false;
     }
+
+    this.isActivated = false;
   }
 
   
@@ -160,28 +185,101 @@ class StrictActivationManager {
     }
 
     
+    // If license server configured, attempt server-side bind
+    const licenseServerUrl = await this.getLicenseServerUrl();
+    const binding = this.getCurrentBindingSafe();
+
+    if (licenseServerUrl) {
+      try {
+        const resp = await fetch(`${licenseServerUrl.replace(/\/$/, '')}/api/activate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: trimmedCode, binding })
+        });
+
+        if (resp.status === 200) {
+          // Bound successfully (or already bound to same binding)
+          const now = new Date().toISOString();
+          const activation = {
+            code: trimmedCode,
+            hash: this.hashCode(trimmedCode),
+            activatedAt: now,
+            deviceId: binding,
+            version: '1.1.1'
+          };
+          await chrome.storage.sync.set({ activation });
+          this.isActivated = true;
+          return { success: true, message: '✅ এক্সটেনশন সফলভাবে অ্যাক্টিভেট হয়েছে!' };
+        }
+
+        if (resp.status === 409) {
+          const body = await resp.json();
+          return { success: false, message: `❌ কোডটি অন্য ডিভাইসে ব্যবহৃত আছে (bound_at: ${body.bound_at || 'unknown'})` };
+        }
+
+        // Other failures
+        const body = await resp.json().catch(() => ({}));
+        return { success: false, message: `❌ সার্ভার-ভিত্তিক অ্যাক্টিভেশন ব্যর্থ: ${body.message || resp.statusText}` };
+      } catch (e) {
+        return { success: false, message: `❌ সার্ভার-সংযোগ ব্যর্থ: ${e.message}` };
+      }
+    }
+
+    // No license server configured — fallback to local activation
     try {
       const activation = {
         code: trimmedCode,
         hash: this.hashCode(trimmedCode),
         activatedAt: new Date().toISOString(),
         deviceId: this.getDeviceId(),
-        version: '1.1.0'
+        version: '1.1.1'
       };
 
       await chrome.storage.sync.set({ activation });
       this.isActivated = true;
-
-      return {
-        success: true,
-        message: '✅ এক্সটেনশন সফলভাবে অ্যাক্টিভেট হয়েছে! এখন সব ফিচার ব্যবহার করতে পারবেন।'
-      };
+      return { success: true, message: '✅ এক্সটেনশন সফলভাবে লোকালভাবে অ্যাক্টিভেট হয়েছে (No license server configured).' };
     } catch (e) {
-      return {
-        success: false,
-        message: `❌ অ্যাক্টিভেশন ব্যর্থ: ${e.message}`
-      };
+      return { success: false, message: `❌ লোকাল অ্যাক্টিভেশন ব্যর্থ: ${e.message}` };
     }
+  }
+
+  // Helper: get license server URL from storage or constant
+  async getLicenseServerUrl() {
+    // Try stored override first
+    try {
+      const data = await chrome.storage.local.get('licenseServerUrl');
+      if (data && data.licenseServerUrl) return data.licenseServerUrl;
+    } catch (e) {
+      // ignore
+    }
+    // Fallback: not configured
+    return null;
+  }
+
+  // Helper: query license status from server
+  async queryLicenseStatus(licenseServerUrl, code) {
+    try {
+      const resp = await fetch(`${licenseServerUrl.replace(/\/$/, '')}/api/status/${encodeURIComponent(code)}`);
+      if (!resp.ok) throw new Error('status check failed');
+      const body = await resp.json();
+      return body;
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  // Helper: get current binding safely
+  getCurrentBindingSafe() {
+    try {
+      if (typeof machineBindingManager !== 'undefined' && machineBindingManager && typeof machineBindingManager.getBinding === 'function') {
+        const b = machineBindingManager.getBinding();
+        return b.binding;
+      }
+    } catch (e) {
+      // ignore
+    }
+    // Fallback to device id
+    return this.getDeviceId();
   }
 
   
