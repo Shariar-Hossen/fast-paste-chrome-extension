@@ -53,45 +53,22 @@ class SnippetManager {
   }
 
   async checkActivation() {
-    try {
-      // Check if activated in strict manager
-      if (activationManager && typeof activationManager.checkActivation === 'function') {
-        try {
-          await activationManager.checkActivation();
-        } catch (e) {
-          console.error('activationManager.checkActivation failed', e);
-        }
-      }
-      
-      // If activated, we're done
-      if (activationManager && activationManager.isActivated) {
-        this.isActivated = true;
-        return;
-      }
-
-      // Check demo status
-      const demoStarted = await this.getDemoStartedTime();
-      if (!demoStarted) {
-        this.isActivated = false;
-        return;
-      }
-
-      // Demo started, check if expired
-      const now = Date.now();
-      const elapsed = now - demoStarted;
-      const DEMO_TIME_MS = 48 * 60 * 60 * 1000; // 48 hours
-
-      if (elapsed < DEMO_TIME_MS) {
-        // Demo active
-        this.isActivated = true;
-      } else {
-        // Demo expired
-        this.isActivated = false;
-      }
-    } catch (e) {
-      console.error('checkActivation error', e);
-      this.isActivated = false;
+    if (activationManager && typeof activationManager.checkActivation === 'function') {
+      await activationManager.checkActivation();
     }
+    if (activationManager && activationManager.isActivated) {
+      this.isActivated = true;
+      return;
+    }
+    const demoStarted = await this.getDemoStartedTime();
+    if (!demoStarted) {
+      this.isActivated = false;
+      return;
+    }
+    const now = Date.now();
+    const elapsed = now - demoStarted;
+    const DEMO_TIME_MS = 48 * 60 * 60 * 1000;
+    this.isActivated = elapsed < DEMO_TIME_MS;
   }
 
   showActivationScreen() {
@@ -800,13 +777,4 @@ class SnippetManager {
 }
 
 const manager = new SnippetManager();
-
-// Ensure global error handler doesn't break popup
-window.addEventListener('error', (e) => {
-  console.error('Popup global error:', e && e.error ? e.error.stack || e.error : e);
-});
-
-window.addEventListener('unhandledrejection', (e) => {
-  console.error('Popup unhandled rejection:', e && e.reason ? e.reason.stack || e.reason : e);
-});
 

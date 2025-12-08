@@ -1,0 +1,376 @@
+================================================================================
+FAST PASTE - CHROME WEB STORE UPLOAD GUIDE
+================================================================================
+Version: 1.1.1
+Release Date: December 9, 2025
+Package: fast-paste-extension-v1.1.1-store.zip (0.08 MB)
+GitHub Repository: https://github.com/Shariar-Hossen/fast-paste-chrome-extension
+
+================================================================================
+1. STORE LISTING INFORMATION
+================================================================================
+
+EXTENSION NAME:
+  Fast Paste
+
+SHORT DESCRIPTION (132 characters):
+  Lightning-fast text templates and snippets for instant productivity
+
+FULL DESCRIPTION (4000 characters):
+  
+  Fast Paste is a powerful text template and snippet extension that helps you 
+  work faster. Save frequently used text snippets, code blocks, email templates, 
+  and more. Instantly paste them with custom keyboard shortcuts.
+
+  KEY FEATURES:
+  ✅ Create and save unlimited text templates
+  ✅ Quick access via keyboard shortcuts (/, \, or custom triggers)
+  ✅ Cloud sync across your devices (with activation)
+  ✅ Organize templates into custom folders
+  ✅ Mark favorites for quick access with ⭐
+  ✅ Import/Export templates (JSON format)
+  ✅ Support for dynamic content:
+     - {cursor} - Position cursor after paste
+     - {date} - Insert current date
+     - {time} - Insert current time
+     - {clipboard} - Paste clipboard content
+  ✅ Template categories (Email, Work, Code, Personal, etc.)
+  ✅ Beautiful, intuitive interface
+  ✅ Privacy-focused: Optional cloud sync
+  ✅ Free 48-hour demo mode
+
+  PRIVACY & SECURITY:
+  - Data stored locally by default
+  - Optional cloud sync only when activated
+  - No tracking or analytics
+  - Open-source code available on GitHub
+  - Privacy Policy: Available in extension
+
+  ACTIVATION:
+  - Free 48-hour demo mode limited to 2 snippets
+  - Activation code required for full features
+  - Contact: WhatsApp or Facebook (details in extension)
+
+  PERFECT FOR:
+  - Customer support teams
+  - Content writers and bloggers
+  - Programmers and developers
+  - HR and administrative staff
+  - Customer service representatives
+  - Anyone who types repetitive text
+
+================================================================================
+2. STORE LISTING DETAILS
+================================================================================
+
+LANGUAGE: English (en)
+
+CATEGORY: Productivity
+
+CONTENT RATING: Everyone
+
+LANGUAGE SUPPORT:
+  - English (Primary)
+  - Bengali (বাংলা) - UI and messages
+
+SCREENSHOTS:
+  1. Main template list with demo mode
+  2. Template creation form
+  3. Activation screen with options
+  4. Favorites management
+  5. Settings and export/import features
+  6. Calculator side panel feature
+
+PROMOTIONAL TILE (440x280):
+  - Show "Fast Paste - Text Templates & Snippets"
+  - WhatsApp (📱) and Facebook (💬) contact icons
+
+PROMOTIONAL SMALL TILE (348x232):
+  - Similar to main tile, compact version
+
+================================================================================
+3. TECHNICAL REQUIREMENTS
+================================================================================
+
+MANIFEST VERSION: 3 (Chrome MV3)
+
+PERMISSIONS:
+  - storage: Store user's snippets and settings
+  - activeTab: Access current tab for pasting
+  - scripting: Inject content scripts
+  - notifications: Show demo expiry notifications
+  - alarms: Handle demo timer
+  - sidePanel: Calculator side panel
+
+HOST PERMISSIONS:
+  - <all_urls>: Required for content script injection
+
+SUPPORTED PLATFORMS:
+  - Chrome Desktop (Version 88+)
+  - Chromium-based browsers (Edge, Brave, Arc)
+
+MINIMUM CHROME VERSION: 88
+
+SUPPORTED LANGUAGES:
+  - English (en)
+  - Bengali (bn)
+
+================================================================================
+4. ICONS & IMAGES
+================================================================================
+
+ICON SIZES PROVIDED:
+  - 16x16 pixels (favicon)
+  - 48x48 pixels (settings page)
+  - 128x128 pixels (store, installation)
+
+ICON FORMAT: PNG with transparency
+LOCATION: /images/ directory in ZIP
+
+All icons use consistent branding with green and white colors.
+
+================================================================================
+5. PRIVACY POLICY & LEGAL
+================================================================================
+
+PRIVACY POLICY URL:
+  https://github.com/Shariar-Hossen/fast-paste-chrome-extension/blob/main/store/privacy_policy.md
+
+TERMS OF SERVICE:
+  Standard Chrome Web Store terms apply
+
+DATA COLLECTION:
+  ✓ NO tracking
+  ✓ NO analytics
+  ✓ NO personal data collection
+  ✓ NO third-party sharing
+  ✓ Data stored locally unless cloud sync activated
+
+PERMISSIONS JUSTIFICATION:
+
+  1. STORAGE PERMISSION
+     Why needed: Store user's text snippets, favorites, and settings locally
+     Usage: Chrome sync.storage for cloud backup (optional, requires activation)
+     Data: User-created templates only
+
+  2. ACTIVE_TAB PERMISSION
+     Why needed: Detect which website user is on to enable/disable shortcuts
+     Usage: Inject content scripts to intercept keyboard shortcuts
+     Data: No data collection, only used to enable pasting functionality
+
+  3. SCRIPTING PERMISSION
+     Why needed: Inject custom shortcuts and pasting logic into web pages
+     Usage: Add event listeners for keyboard shortcuts
+     Data: No data collection
+
+  4. NOTIFICATIONS PERMISSION
+     Why needed: Show demo expiry notifications and activation reminders
+     Usage: Display notifications when 48-hour demo is expiring
+     Data: No data collection
+
+  5. ALARMS PERMISSION
+     Why needed: Schedule demo timer checks and notifications
+     Usage: Set alarm for 48-hour demo expiration timer
+     Data: No data collection
+
+  6. SIDE_PANEL PERMISSION
+     Why needed: Provide calculator tool in Chrome side panel
+     Usage: Add calculator UI alongside webpage
+     Data: No data collection
+
+SECURITY FEATURES:
+  - No external API calls
+  - No internet connectivity required
+  - All processing done locally
+  - Activation code based validation
+  - Machine binding for security
+
+================================================================================
+6. UPLOAD INSTRUCTIONS
+================================================================================
+
+STEP-BY-STEP UPLOAD PROCESS:
+
+1. Go to Chrome Web Store Developer Dashboard:
+   https://chrome.google.com/webstore/devconsole
+
+2. Sign in with your Google account
+
+3. Create New Item (or update existing):
+   - Click "Create new item" or select existing item
+
+4. Upload the ZIP file:
+   - Use file: fast-paste-extension-v1.1.1-store.zip
+   - File size: 0.08 MB
+
+5. Fill Extension Details:
+   
+   ☐ Name: Fast Paste
+   
+   ☐ Short description (max 132 characters):
+     "Lightning-fast text templates and snippets for instant productivity"
+   
+   ☐ Full description: [See section 2 above]
+   
+   ☐ Category: Productivity
+   
+   ☐ Language: English
+   
+   ☐ Content rating: Everyone
+   
+   ☐ Primary language: English
+   
+   ☐ Support email: shariar.dinar509218@gmail.com
+   
+   ☐ Support website: https://github.com/Shariar-Hossen/fast-paste-chrome-extension
+   
+   ☐ Support page: https://github.com/Shariar-Hossen/fast-paste-chrome-extension/issues
+   
+   ☐ Privacy policy URL: https://github.com/Shariar-Hossen/fast-paste-chrome-extension/blob/main/store/privacy_policy.md
+
+6. Upload Screenshots:
+   - Upload all 5-6 screenshots (1280x800 or larger)
+   - Screenshot names must be descriptive
+   - Include 2-3 lines of description for each
+
+7. Upload Icons:
+   - Large tile: 440x280 pixels
+   - Small tile: 348x232 pixels
+   - Regular icon: 128x128 pixels
+
+8. Promotional Materials (optional):
+   - Featured graphic: 1400x560 pixels
+   - Promotional tiles as needed
+
+9. Permissions Justification:
+   - Copy from section 5 above
+   - Paste in "More permissions" section
+
+10. Review & Submit:
+    ☐ Review all information
+    ☐ Accept Chrome Web Store policies
+    ☐ Submit for review
+
+================================================================================
+7. WHAT'S NEW IN VERSION 1.1.1
+================================================================================
+
+IMPROVEMENTS:
+  ✨ Enhanced demo mode messaging with visual icons (📱 💬)
+  ✨ Demo mode restricted to 2 snippets (more engaging trial)
+  ✨ Improved UI with better icon integration
+  🐛 Removed unnecessary code and comments
+  🐛 Streamlined activation system
+  ⚡ Optimized file size
+  📱 Synchronized Chrome and Firefox versions
+
+TECHNICAL CHANGES:
+  - Cleaned up popup.js and background.js
+  - Removed legacy code and debug handlers
+  - Version bump: 1.1.0 → 1.1.1
+  - Package size: 0.09 MB → 0.08 MB
+  - Better code organization
+
+================================================================================
+8. STORE LINKS & CONTACT
+================================================================================
+
+GITHUB REPOSITORY:
+  https://github.com/Shariar-Hossen/fast-paste-chrome-extension
+
+GITHUB ISSUES & SUPPORT:
+  https://github.com/Shariar-Hossen/fast-paste-chrome-extension/issues
+
+DEVELOPER CONTACT:
+  Name: Md. Shariar Hossen
+  Email: shariar.dinar509218@gmail.com
+  WhatsApp: +880 1838 032234
+  Facebook: https://www.facebook.com/md.shariar.hossen.dinar/
+
+STORE LISTING URL (after approval):
+  https://chrome.google.com/webstore/detail/[EXTENSION_ID]
+
+================================================================================
+9. REVIEW NOTES FOR CHROME TEAM
+================================================================================
+
+Dear Chrome Web Store Review Team,
+
+This extension provides legitimate productivity functionality with:
+
+1. CLEAR VALUE PROPOSITION:
+   - Helps users save and quickly paste frequently used text
+   - Improves productivity for writers, support teams, developers
+   - Legitimate use case with no malicious intent
+
+2. TRANSPARENT MONETIZATION:
+   - Free 48-hour demo (2 snippets)
+   - Optional activation code for full features
+   - No aggressive ads or pop-ups
+   - Clear messaging about activation
+
+3. SECURITY & PRIVACY:
+   - No tracking or analytics
+   - No external API calls
+   - No personal data collection
+   - Open source code on GitHub
+   - Detailed privacy policy
+
+4. COMPLIANCE:
+   - Follows Chrome Web Store policies
+   - Proper permissions justification
+   - No deceptive practices
+   - Clear user messaging
+   - Optional cloud sync only with activation
+
+5. USER EXPERIENCE:
+   - Intuitive interface
+   - Bilingual support (English & Bengali)
+   - Helpful demo mode
+   - Easy import/export
+   - Beautiful, clean design
+
+We believe this extension provides genuine value to Chrome users and meets 
+all Chrome Web Store requirements.
+
+================================================================================
+10. QUICK REFERENCE CHECKLIST
+================================================================================
+
+PRE-SUBMISSION CHECKLIST:
+☑ ZIP file created: fast-paste-extension-v1.1.1-store.zip (0.08 MB)
+☑ manifest.json version: 1.1.1
+☑ All source files cleaned up (no debug code)
+☑ Icons provided (16x16, 48x48, 128x128)
+☑ Screenshots ready (1280x800+)
+☑ Privacy policy updated
+☑ Permissions justified
+☑ Description formatted properly
+☑ GitHub repo public and linked
+☑ Contact information provided
+☑ Code tested and working
+☑ No external API dependencies
+☑ Chrome MV3 compatible
+
+POST-APPROVAL CHECKLIST:
+☑ Store listing URL noted
+☑ Extension ID recorded
+☑ Update README with store link
+☑ Monitor user reviews and ratings
+☑ Respond to user feedback
+☑ Plan future updates
+
+================================================================================
+CONTACT & SUPPORT
+================================================================================
+
+For questions or support regarding this Chrome Store submission:
+
+Email: shariar.dinar509218@gmail.com
+GitHub: https://github.com/Shariar-Hossen
+WhatsApp: +880 1838 032234
+Facebook: https://www.facebook.com/md.shariar.hossen.dinar/
+
+================================================================================
+END OF UPLOAD GUIDE
+================================================================================
