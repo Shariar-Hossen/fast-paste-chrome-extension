@@ -59,6 +59,20 @@ Deployment:
 - Provide `ADMIN_TOKEN` env var and set a persistent DB path
 - Use any Node hosting (DigitalOcean App Platform, Heroku, Vercel with Docker, AWS ECS)
 
+CI / Docker Registry (optional):
+ - This repository includes a GitHub Actions workflow (`.github/workflows/publish-license-server.yml`) that builds the Docker image and pushes it to GitHub Container Registry (GHCR) as `ghcr.io/<OWNER>/fast-paste-license-server:latest` on pushes to `main`.
+ - After the image is published you can run it anywhere using Docker:
+
+```bash
+docker pull ghcr.io/<OWNER>/fast-paste-license-server:latest
+docker run -d --name fast-paste-license-server -p 4000:4000 \
+	-e ADMIN_TOKEN='your-secret-token' \
+	-v /path/on/host/licenses.db:/app/licenses.db \
+	ghcr.io/<OWNER>/fast-paste-license-server:latest
+```
+
+Replace `<OWNER>` with your GitHub username or organization.
+
 Security notes:
 - Use HTTPS in production
 - Protect `ADMIN_TOKEN` and rotate periodically
