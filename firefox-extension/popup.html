@@ -17,44 +17,76 @@
         </div>
 
         <div class="activation-body">
-          <p class="activation-title">এক্সটেনশন এক্টিভেট করুন</p>
-          <p class="activation-subtitle">Premium ফিচার আনলক করতে এক্টিভেশন কোড প্রবেশ করুন</p>
+          <!-- Demo Active Screen (0-48h) -->
+          <div id="demoActiveScreen" class="demo-screen hidden">
+            <p class="activation-title">⏱️ ডেমো মোড সক্রিয়</p>
+            <div class="demo-message" style="background: #f0f7ff; padding: 16px; border-radius: 8px; margin: 16px 0; text-align: center; line-height: 1.8;">
+              <p style="margin-bottom: 8px; font-size: 14px;"><strong>এক্টিভেশন কোড দিন</strong></p>
+              <p style="margin-bottom: 8px; font-size: 13px; color: #666;">অথবা</p>
+              <p style="margin-bottom: 12px; font-size: 14px;"><strong>48 ঘণ্টার ডেমো চালান</strong></p>
+              <p style="font-size: 13px; color: #666; margin-bottom: 12px;">এক্টিভেশন করুন।</p>
+              <p style="font-size: 13px; color: #666;">যোগাযোগ করুন - হোয়াটসএ্যাপ অথবা ফেসবুকে।</p>
+            </div>
+            <p id="demoTimeLeft" style="text-align: center; color: #e74c3c; font-weight: bold; margin: 16px 0;">⏳ বাকি সময়...</p>
+            <button id="activateNowFromDemo" class="btn btn-primary" style="width: 100%; margin-top: 12px;">✓ এখনই এক্টিভেট করুন</button>
+          </div>
 
-          <form id="activationForm">
-            <div class="form-group">
-              <label for="activationCode">এক্টিভেশন কোড</label>
-              <input 
-                type="text" 
-                id="activationCode" 
-                placeholder="উদাহরণ: ABC123XYZ" 
-                autocomplete="off"
-                style="text-transform: uppercase; letter-spacing: 2px; font-weight: bold;"
-              >
-              <small>আপনার কাছ থেকে পাওয়া কোডটি এখানে প্রবেশ করুন এবং এন্টার চাপুন</small>
+          <!-- Demo Expired Screen (48h+) -->
+          <div id="demoExpiredScreen" class="demo-screen hidden">
+            <p class="activation-title">⏹️ ডেমো সময় শেষ</p>
+            <div class="demo-message" style="background: #ffe6e6; padding: 16px; border-radius: 8px; margin: 16px 0; text-align: center; line-height: 1.8;">
+              <p style="margin-bottom: 12px; font-size: 14px;"><strong>এক্টিভেশন করুন।</strong></p>
+              <p style="font-size: 13px; color: #666;">যোগাযোগ করুন - হোয়াটসএ্যাপ অথবা ফেসবুকে।</p>
+            </div>
+            <button id="activateNowFromExpired" class="btn btn-primary" style="width: 100%; margin-top: 12px;">✓ এক্টিভেট করুন</button>
+          </div>
+
+          <!-- Activation Form Screen -->
+          <div id="activationFormScreen" class="activation-form-screen">
+            <p class="activation-title">এক্সটেনশন এক্টিভেট করুন</p>
+            <p class="activation-subtitle">এক্টিভেশন কোড দিয়ে সম্পূর্ণ সুবিধা আনলক করুন</p>
+
+            <form id="activationForm">
+              <div class="form-group">
+                <label for="activationCode">এক্টিভেশন কোড</label>
+                <input 
+                  type="text" 
+                  id="activationCode" 
+                  placeholder="উদাহরণ: ABC123" 
+                  autocomplete="off"
+                  style="text-transform: uppercase; letter-spacing: 2px; font-weight: bold;"
+                >
+                <small>আপনার কাছ থেকে পাওয়া 6-ক্যারেক্টার কোডটি এখানে প্রবেশ করুন এবং এন্টার চাপুন</small>
+              </div>
+
+              <button type="submit" class="btn btn-primary activation-btn">
+                ✓ এক্টিভেট করুন
+              </button>
+            </form>
+
+            <div id="activationMessage" class="activation-message hidden"></div>
+
+            <div style="text-align: center; margin: 16px 0; color: #999;">
+              <small>এক্টিভেশন কোড পাবেন না?</small>
             </div>
 
-            <button type="submit" class="btn btn-primary activation-btn">
-              ✓ এক্টিভেট করুন
+            <div style="display:flex; flex-direction: column; gap:8px; margin-bottom: 16px;">
+              <a id="contactWhatsApp" class="btn btn-secondary" href="https://wa.me/8801838032234?text=%E0%A6%8F%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%9F%E0%A6%BF%E0%A6%A8%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%95%E0%A7%8B%E0%A6%A1%20%E0%A6%AA%E0%A6%BE%E0%A6%87%E0%A6%A8%20%E0%A6%9A%E0%A6%BE%E0%A6%88%20" target="_blank" style="text-decoration:none;">
+                📱 WhatsApp এ যোগাযোগ করুন
+              </a>
+              <a id="contactFacebook" class="btn btn-secondary" href="https://www.facebook.com/md.shariar.hossen.dinar/" target="_blank" style="text-decoration:none;">
+                💬 Facebook এ যোগাযোগ করুন
+              </a>
+            </div>
+
+            <div style="text-align: center; margin: 16px 0; color: #999;">
+              <small>বা</small>
+            </div>
+
+            <button id="demoBtn" class="btn btn-secondary" style="width: 100%;">
+              ⏱️ ডেমো চালান (48 ঘণ্টা)
             </button>
-          </form>
-
-          <div id="activationMessage" class="activation-message hidden"></div>
-
-          <div style="display:flex; gap:8px; justify-content:center; margin-top:10px;">
-            <a id="contactWhatsApp" class="btn btn-secondary" href="https://wa.me/8801838032234?text=%E0%A6%8F%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%9F%E0%A6%BF%E0%A6%A8%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%8F%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%9F%E0%A6%BF%E0%A6%AD%E0%A7%87%20%E0%A6%95%E0%A7%8B%E0%A6%A1%20%E0%A6%AC%E0%A6%A8%E0%A6%BE%E0%A6%AD%E0%A6%BE%E0%A6%B0%20%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A3%20%28%29" target="_blank" style="text-decoration:none;">
-              📱 WhatsApp
-            </a>
-            <a id="contactFacebook" class="btn btn-secondary" href="https://www.facebook.com/md.shariar.hossen.dinar/" target="_blank" style="text-decoration:none;">
-              💬 Facebook
-            </a>
           </div>
-          <div style="text-align: center; margin: 12px 0; color: #999;">
-            <small>বা</small>
-          </div>
-
-          <button id="demoBtn" class="btn btn-secondary" style="width: 100%;">
-            ⏱️ ডেমো চালান (48 ঘণ্টা)
-          </button>
 
           <div class="activation-info">
             <h3>🎯 Premium ফিচার:</h3>
