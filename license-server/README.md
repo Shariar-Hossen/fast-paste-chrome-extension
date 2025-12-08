@@ -29,6 +29,24 @@ npm run seed
 npm start
 ```
 
+Docker (recommended for production-like deployment)
+
+1. Build the image and start the container using docker-compose:
+
+```bash
+cd d:/extention
+docker-compose up --build -d
+```
+
+2. Provide a secure admin token via environment variable (recommended):
+
+```bash
+export LICENSE_ADMIN_TOKEN="your-secret-token"
+docker-compose up -d
+```
+
+3. The server will persist the database at `d:/extention/license-server/licenses.db` (volume mount).
+
 4. Default server: `http://localhost:4000`
 
 API endpoints:

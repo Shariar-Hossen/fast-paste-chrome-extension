@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  license-server:
+    build:
+      context: ./license-server
+      dockerfile: Dockerfile
+    container_name: fast-paste-license-server
+    restart: unless-stopped
+    environment:
+      - PORT=4000
+      - ADMIN_TOKEN=${LICENSE_ADMIN_TOKEN:-replace-this-token}
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./license-server/licenses.db:/app/licenses.db
+      - ./license-server/licenses_seed.txt:/app/licenses_seed.txt:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4000/api/list"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
