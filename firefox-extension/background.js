@@ -37,7 +37,7 @@ try {
           iconUrl: 'images/icon48.png',
           title: title,
           message: message,
-          requireInteraction: isExpired
+          priority: 2 // High priority
         };
         
         chrome.notifications.create(notifyOptions);
@@ -114,7 +114,8 @@ try {
           chrome.alarms.create('demo_notify', { periodInMinutes: 120 });
           // store demo start time
           try { chrome.storage.local.set({ demoStartedAt: Date.now() }); } catch (e) {}
-          createDemoNotification('Demo started — try premium features', 'You have 48 hours demo access. Activate Fast Paste for premium features.');
+          const demoMsg = "এক্টিভেশন কোড দিন\nঅথবা\n48 ঘণ্টার ডেমো চালান।\nএক্টিভেশন করুন।\nযোগাযোগ করুন হোয়াটসঅ্যাপ বা ফেসবুকে।";
+          createDemoNotification('⏱️ ডেমো মোড সক্রিয়', demoMsg);
           sendResponse({ success: true });
         } catch (e) {
           console.error('startDemo error', e);
@@ -279,9 +280,15 @@ try {
                   const now = Date.now();
                   const twoDays = 48 * 60 * 60 * 1000;
                   if (start && (now - start) < twoDays) {
-                    createDemoNotification('Activate Fast Paste', 'Your calculator demo is active. Unlock premium features now.');
+                    // Demo still active
+                    const demoMsg = "এক্টিভেশন কোড দিন\nঅথবা\n48 ঘণ্টার ডেমো চালান।\nএক্টিভেশন করুন।\nযোগাযোগ করুন হোয়াটসঅ্যাপ বা ফেসবুকে।";
+                    createDemoNotification('⏱️ ডেমো সক্রিয়', demoMsg, false);
                   } else {
+                    // Demo expired
+                    const expiredMsg = "এক্টিভেশন করুন।\nযোগাযোগ করুন হোয়াটসঅ্যাপ বা ফেসবুকে।";
+                    createDemoNotification('⏹️ ডেমো শেষ', expiredMsg, true);
                     try { chrome.alarms.clear('demo_notify'); } catch (e) { console.error('clear demo_notify failed', e); }
+                  }
                   }
                 } catch (e) { console.error('demo_notify inner error', e); }
               });

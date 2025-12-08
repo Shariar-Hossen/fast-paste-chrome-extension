@@ -34,7 +34,7 @@ try {
           iconUrl: 'images/icon48.png',
           title: title,
           message: message,
-          requireInteraction: isExpired // Only require interaction for expired (user must click OK)
+          priority: 2 // High priority
         };
         
         chrome.notifications.create(notifyOptions);
@@ -111,7 +111,8 @@ try {
           chrome.alarms.create('demo_notify', { periodInMinutes: 120 });
           // store demo start time
           try { chrome.storage.local.set({ demoStartedAt: Date.now() }); } catch (e) {}
-          createDemoNotification('⏱️ ডেমো মোড সক্রিয়', 'এক্টিভেশন কোড দিন\nঅথবা\n48 ঘণ্টার ডেমো চালান।\n\nএক্টিভেশন করুন।\nযোগাযোগ করুন - হোয়াটসঅ্যাপ অথবা ফেসবুকে।');
+          const demoMsg = "এক্টিভেশন কোড দিন\nঅথবা\n48 ঘণ্টার ডেমো চালান।\nএক্টিভেশন করুন।\nযোগাযোগ করুন হোয়াটসঅ্যাপ বা ফেসবুকে।";
+          createDemoNotification('⏱️ ডেমো মোড সক্রিয়', demoMsg);
           sendResponse({ success: true });
         } catch (e) {
           console.error('startDemo error', e);
@@ -278,10 +279,12 @@ try {
                   
                   if (start && (now - start) < twoDays) {
                     // Demo still active
-                    createDemoNotification('⏱️ ডেমো সক্রিয়', 'এক্টিভেশন কোড দিন\nঅথবা\n48 ঘণ্টার ডেমো চালান।\n\nএক্টিভেশন করুন।\nযোগাযোগ করুন - হোয়াটসঅ্যাপ অথবা ফেসবুকে।', false);
+                    const demoMsg = "এক্টিভেশন কোড দিন\nঅথবা\n48 ঘণ্টার ডেমো চালান।\nএক্টিভেশন করুন।\nযোগাযোগ করুন হোয়াটসঅ্যাপ বা ফেসবুকে।";
+                    createDemoNotification('⏱️ ডেমো সক্রিয়', demoMsg, false);
                   } else {
                     // Demo expired
-                    createDemoNotification('⏹️ ডেমো শেষ', 'এক্টিভেশন করুন।\n\nযোগাযোগ করুন - হোয়াটসঅ্যাপ অথবা ফেসবুকে।', true);
+                    const expiredMsg = "এক্টিভেশন করুন।\nযোগাযোগ করুন হোয়াটসঅ্যাপ বা ফেসবুকে।";
+                    createDemoNotification('⏹️ ডেমো শেষ', expiredMsg, true);
                     try { chrome.alarms.clear('demo_notify'); } catch (e) { console.error('clear demo_notify failed', e); }
                   }
                 } catch (e) { console.error('demo_notify inner error', e); }
