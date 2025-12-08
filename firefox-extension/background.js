@@ -281,13 +281,13 @@ try {
                   const twoDays = 48 * 60 * 60 * 1000;
                   if (start && (now - start) < twoDays) {
                     // Demo still active
-                    const demoMsg = "এক্টিভেশন কোড দিন\nঅথবা\n48 ঘণ্টার ডেমো চালান।\nএক্টিভেশন করুন।\nযোগাযোগ করুন হোয়াটসঅ্যাপ বা ফেসবুকে।";
+                    const demoMsg = "এক্টিভেশন কোড দিন অথবা 48 ঘণ্টার ডেমো চালান\nএক্টিভেশনের জন্য যোগাযোগ করুন\n📱 হোয়াটসঅ্যাপ অথবা 💬 ফেসবুকে";
                     createDemoNotification('⏱️ ডেমো সক্রিয়', demoMsg, false);
                   } else {
                     // Demo expired
-                    const expiredMsg = "এক্টিভেশন করুন।\nযোগাযোগ করুন হোয়াটসঅ্যাপ বা ফেসবুকে।";
+                    const expiredMsg = "এক্টিভেশন করুন।\nযোগাযোগ করুন এক্সটেনশন তৈরিকারীর সাথে\n📱 হোয়াটসঅ্যাপ অথবা 💬 ফেসবুকে";
                     createDemoNotification('⏹️ ডেমো শেষ', expiredMsg, true);
-                    try { chrome.alarms.clear('demo_notify'); } catch (e) { console.error('clear demo_notify failed', e); }
+                    try { browser.alarms.clear('demo_notify'); } catch (e) { console.error('clear demo_notify failed', e); }
                   }
                   }
                 } catch (e) { console.error('demo_notify inner error', e); }

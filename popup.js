@@ -524,14 +524,25 @@ class SnippetManager {
   renderSnippets() {
     const listContainer = document.getElementById('snippetsList');
     
-    if (this.snippets.length === 0) {
+    // Check if demo mode active
+    let displaySnippets = this.snippets;
+    if (!this.isActivated) {
+      // Demo mode: only show first 2 snippets
+      const demoStarted = localStorage.getItem('demoStartedAt');
+      if (demoStarted) {
+        // In demo mode - limit to 2 snippets
+        displaySnippets = this.snippets.slice(0, 2);
+      }
+    }
+    
+    if (displaySnippets.length === 0) {
       listContainer.innerHTML = '<div class="empty-state"><p>No snippets yet. Create one to get started!</p></div>';
       return;
     }
 
     // Group snippets by folder
     const grouped = {};
-    this.snippets.forEach(snippet => {
+    displaySnippets.forEach(snippet => {
       const folder = snippet.folder || 'default';
       if (!grouped[folder]) grouped[folder] = [];
       grouped[folder].push(snippet);
