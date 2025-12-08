@@ -2,6 +2,10 @@
 
 A powerful text expansion and template management extension for Chrome.
 
+**Support:** shariar.dinar509218@gmail.com
+
+**Privacy Policy:** https://github.com/Shariar-Hossen/fast-paste-chrome-extension/blob/main/store/privacy_policy.md
+
 ## Features
 
 ✨ **Quick Templates** - Create and manage text templates with custom shortcuts  

@@ -273,7 +273,7 @@ try {
                   const now = Date.now();
                   const twoDays = 48 * 60 * 60 * 1000;
                   if (start && (now - start) < twoDays) {
-                    createDemoNotification('Activate Fast Paste', 'Your calculator demo is active. Unlock premium features now.');
+                    createDemoNotification('এক্টিভেশন কোড দিন', 'এক্টিভেশন কোড দিন\nঅথবা\n48 ঘণ্টার ডেমো চালান।\n\nযোগাযোগ করুন\nহোয়াটসঅ্যাপ অথবা ফেসবুকে।');
                   } else {
                     try { chrome.alarms.clear('demo_notify'); } catch (e) { console.error('clear demo_notify failed', e); }
                   }
