@@ -1,0 +1,30 @@
+সার্ভার কনফিগারেশন (Production এ License Binding)
+
+আপনার extension এ single-device enforcement সক্ষম করতে:
+
+1. আপনার License Server প্রস্তুত করুন
+   - GitHub Actions দিয়ে GHCR-এ Docker image push হয়েছে
+   - বা নিজের সার্ভারে চালান: node server.js
+   - URL হবে: https://your-license-server.com (production-এ HTTPS প্রয়োজন)
+
+2. Extension-এ সার্ভার URL সেট করুন
+   - Chrome admin policy বা programmatically সেট করতে পারেন
+   - অথবা extension এ embedded করতে পারেন
+
+3. User activation flow:
+   - User এক্সটেনশনে code দেয় (যেমন: DGCXWW)
+   - Extension সার্ভারে POST /api/activate করে
+   - Server: code bind করে machine binding-এ
+   - দ্বিতীয়বার অন্য device থেকে একই code দিলে → 409 error (already bound)
+   - সেই code আর সেই device-এ কাজ করবে না
+
+4. Admin unbind (যদি লোকেকে device change করতে হয়)
+   - Admin panel এ যান
+   - POST /api/unbind { code, admin_token }
+   - Code unbound হবে এবং নতুন device-এ bind হতে পারবে
+
+নিরাপত্তা নিশ্চয়তা:
+✅ একটি code = একটি machine/profile binding
+✅ Admin token দিয়ে সুরক্ষিত unbind
+✅ সার্ভার-ভিত্তিক enforcement (client-side bypass নেই)
+✅ HTTPS প্রয়োজন production-এ (man-in-the-middle প্রতিরোধে)

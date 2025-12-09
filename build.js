@@ -9,8 +9,8 @@ const distDir = path.join(sourceDir, 'dist');
 const tempDir = path.join(sourceDir, 'temp_build');
 
 const builds = {
-  store: { name: 'fast-paste-extension-v1.1.1-store.zip', obfuscate: false },
-  protected: { name: 'fast-paste-extension-v1.1.1-protected.zip', obfuscate: true }
+  store: { name: 'fast-paste-extension-v1.2.0-store.zip', obfuscate: false },
+  protected: { name: 'fast-paste-extension-v1.2.0-protected.zip', obfuscate: true }
 };
 
 const buildType = process.argv[2] || 'store';
